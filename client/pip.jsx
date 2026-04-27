@@ -222,12 +222,23 @@ export const render = ({ output, error, pos, sending, sentAt, sentMsg, sendErr, 
   )
 
   const brandMark = (
-    <div title="Posture Improvement Plan" style={{
-      display: 'flex',
-      alignItems: 'baseline',
-      gap: 6,
-      marginBottom: 8
-    }}>
+    <div
+      onMouseDown={startDrag}
+      title="Drag to move · Posture Improvement Plan"
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: 6,
+        marginBottom: 8,
+        cursor: 'grab',
+        padding: '2px 0'
+      }}
+    >
+      <svg width="10" height="14" viewBox="0 0 10 14" style={{ flexShrink: 0, opacity: 0.4 }}>
+        {[[3,3],[7,3],[3,7],[7,7],[3,11],[7,11]].map(([cx,cy], i) => (
+          <circle key={i} cx={cx} cy={cy} r="1" fill="rgba(255,255,255,0.7)" />
+        ))}
+      </svg>
       <span style={{
         fontSize: 14,
         fontWeight: 800,
@@ -236,13 +247,15 @@ export const render = ({ output, error, pos, sending, sentAt, sentMsg, sendErr, 
         WebkitBackgroundClip: 'text',
         backgroundClip: 'text',
         WebkitTextFillColor: 'transparent',
-        color: 'transparent'
+        color: 'transparent',
+        lineHeight: 1
       }}>PIP</span>
       <span style={{
         fontSize: 8.5,
         color: C.label3,
         letterSpacing: 0.6,
-        textTransform: 'uppercase'
+        textTransform: 'uppercase',
+        lineHeight: 1
       }}>Posture Improvement Plan</span>
     </div>
   )
